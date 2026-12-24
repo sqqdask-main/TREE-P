@@ -3,157 +3,209 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Magic</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;min-height:100vh;
- display:flex;align-items:center;justify-content:center;
- background:#08090d;color:#fff;
- font-family:Arial,sans-serif;
+ margin:0;min-height:100vh;background:#090b11;color:white;
+ font-family:Arial,sans-serif;display:grid;place-items:center;
+ padding:20px
 }
-.container{
- width:90%;max-width:420px;
- padding:30px;background:#11131a;
- border:1px solid #292d39;border-radius:18px;
- box-shadow:0 15px 50px #0008;
+.app{
+ width:100%;max-width:440px;background:#11141d;
+ border:1px solid #292e3a;border-radius:18px;
+ padding:25px;box-shadow:0 15px 50px #0008
 }
-.logo{text-align:center;margin-bottom:30px}
-.logo h1{margin:0;font-size:30px;letter-spacing:3px}
-.logo span{color:#9775fa}
-.logo p{color:#777e90;font-size:12px;letter-spacing:2px}
+header{text-align:center;margin-bottom:25px}
+h1{margin:0;letter-spacing:3px}
+h1 span{color:#9875ff}
+.sub{color:#858da0;font-size:12px}
 .status{
- text-align:center;padding:12px;
- background:#1a1d26;border-radius:9px;
- color:#f87171;font-size:13px;margin-bottom:24px;
+ text-align:center;padding:12px;border-radius:9px;
+ background:#1d202a;color:#fb7185;margin:20px 0
 }
-label{display:block;color:#aeb4c3;font-size:13px;margin-bottom:9px}
-input{
- width:100%;padding:14px;
- border-radius:9px;border:1px solid #303543;
- background:#090b11;color:white;outline:none;
- font-size:13px;
+label{display:block;font-size:13px;color:#b9c0d0;margin:15px 0 8px}
+input,textarea{
+ width:100%;background:#090c13;border:1px solid #303746;
+ border-radius:9px;padding:13px;color:white;outline:none;
+ font-size:14px
 }
-input:focus{border-color:#9775fa}
+textarea{resize:vertical;min-height:90px}
+input:focus,textarea:focus{border-color:#9875ff}
 button{
- width:100%;padding:14px;margin-top:13px;
- border:0;border-radius:9px;
- color:white;font-weight:bold;cursor:pointer;
- transition:.2s;
+ width:100%;padding:14px;border:0;border-radius:9px;
+ margin-top:10px;font-weight:bold;cursor:pointer;
+ color:white;background:#7652db
 }
-button:hover{filter:brightness(1.15)}
-.start{background:#7652dc}
-.stop{background:#292e3b}
 button:disabled{opacity:.4;cursor:not-allowed}
-.message{
- text-align:center;font-size:12px;
- color:#999fb0;margin-top:20px;min-height:16px;
-}
-.footer{
- text-align:center;color:#53596a;
- font-size:10px;margin-top:30px;letter-spacing:2px;
-}
+.stop{background:#303543}
+.report{background:#191e2a;border:1px solid #303746;text-align:left}
+.report:hover{border-color:#9875ff}
+.hidden{display:none}
+.message{text-align:center;color:#a78bfa;font-size:13px;margin-top:15px}
+hr{border:0;border-top:1px solid #292e3a;margin:23px 0}
 </style>
 </head>
 <body>
+<main class="app">
+<header>
+<h1>AUTO <span>MAGIC</span></h1>
+<p class="sub">DISCORD REPORT SYSTEM</p>
+</header>
 
-<div class="container">
+<div class="status" id="status">● SYSTEM STOPPED</div>
 
- <div class="logo">
-  <h1>AUTO <span>MAGIC</span></h1>
-  <p>DISCORD INTEGRATION</p>
- </div>
+<label>Discord Webhook URL</label>
+<input id="webhook" type="password" placeholder="Paste Webhook URL">
 
- <div class="status" id="status">● SYSTEM STOPPED</div>
+<button onclick="start()">START SYSTEM</button>
+<button class="stop" onclick="stop()">STOP SYSTEM</button>
 
- <label>Discord Webhook URL</label>
- <input id="webhook" type="password"
- placeholder="Paste your Webhook URL">
+<p class="message" id="systemMessage"></p>
 
- <button class="start" id="start" onclick="startSystem()">
- START SYSTEM
- </button>
+<hr>
 
- <button class="stop" id="stop" onclick="stopSystem()" disabled>
- STOP SYSTEM
- </button>
+<section id="reports" class="hidden">
+<h3>Report Center / مركز البلاغات</h3>
+<p class="sub">Choose a report type / اختر نوع البلاغ</p>
 
- <div class="message" id="message">
- Waiting for configuration...
- </div>
+<button class="report" onclick="choose('Cheater / غشاش')">
+🛡️ Report Cheater / إبلاغ عن غشاش
+</button>
+<button class="report" onclick="choose('Admin Abuse / تخريب إداري')">
+⚠️ Report Admin Abuse / إبلاغ عن Admin مخرب
+</button>
+<button class="report" onclick="choose('Exploiter / استغلال أخطاء')">
+🐛 Report Exploiter / إبلاغ عن مستغل أخطاء
+</button>
+</section>
 
- <div class="footer">AUTO MAGIC • VERSION 1.0</div>
+<section id="form" class="hidden">
+<hr>
+<h3>Submit Report / إرسال بلاغ</h3>
 
-</div>
+<label>Your Username / اسم حسابك</label>
+<input id="yourName" placeholder="Your Roblox username">
+
+<label>His Username / اسم حساب اللاعب</label>
+<input id="hisName" placeholder="Player Roblox username">
+
+<label>What is he using? / ماذا يستخدم؟</label>
+<textarea id="reason" placeholder="Describe the issue / اشرح المشكلة"></textarea>
+
+<button id="submit" onclick="sendReport()">
+ACCEPT / إرسال البلاغ
+</button>
+<button class="stop" onclick="back()">BACK / رجوع</button>
+</section>
+
+<p class="message" id="result"></p>
+</main>
 
 <script>
-let running=false;
-let checkTimer=null;
+let active=false;
+let category="";
 
-const webhookInput=document.getElementById("webhook");
-const statusBox=document.getElementById("status");
-const message=document.getElementById("message");
-const startButton=document.getElementById("start");
-const stopButton=document.getElementById("stop");
+const el=id=>document.getElementById(id);
 
-webhookInput.value=localStorage.getItem("autoMagicWebhook")||"";
-
-function setStatus(text,color){
- statusBox.textContent=text;
- statusBox.style.color=color;
+function start(){
+ const url=el("webhook").value.trim();
+ if(!/^https:\/\/discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.test(url)){
+  el("systemMessage").textContent="Invalid Webhook / رابط غير صحيح";
+  return;
+ }
+ active=true;
+ localStorage.setItem("autoMagicWebhook",url);
+ el("status").textContent="● SYSTEM ACTIVE / النظام يعمل";
+ el("status").style.color="#4ade80";
+ el("reports").classList.remove("hidden");
+ el("systemMessage").textContent="System started / تم التشغيل";
 }
 
-async function startSystem(){
- const url=webhookInput.value.trim();
+function stop(){
+ active=false;
+ el("status").textContent="● SYSTEM STOPPED / النظام متوقف";
+ el("status").style.color="#fb7185";
+ el("reports").classList.add("hidden");
+ el("form").classList.add("hidden");
+ el("systemMessage").textContent="System stopped / تم الإيقاف";
+}
 
- if(!/^https:\/\/discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+/.test(url)){
-  message.textContent="Invalid Webhook URL.";
+function choose(type){
+ if(!active)return;
+ category=type;
+ el("reports").classList.add("hidden");
+ el("form").classList.remove("hidden");
+ el("result").textContent="";
+}
+
+function back(){
+ el("form").classList.add("hidden");
+ el("reports").classList.remove("hidden");
+}
+
+async function sendReport(){
+ if(!active)return;
+
+ const your=el("yourName").value.trim();
+ const his=el("hisName").value.trim();
+ const reason=el("reason").value.trim();
+ const webhook=el("webhook").value.trim();
+
+ if(!your||!his||!reason){
+  el("result").textContent="Complete all fields / أكمل جميع البيانات";
   return;
  }
 
- startButton.disabled=true;
- message.textContent="Testing Discord connection...";
+ if(!/^[a-zA-Z0-9_]{3,20}$/.test(your)||
+    !/^[a-zA-Z0-9_]{3,20}$/.test(his)){
+  el("result").textContent="Invalid Roblox username / اسم غير صحيح";
+  return;
+ }
+
+ const button=el("submit");
+ button.disabled=true;
+ button.textContent="Sending / جاري الإرسال...";
 
  try{
-  const response=await fetch(url,{
+  const response=await fetch(webhook,{
    method:"POST",
    headers:{"Content-Type":"application/json"},
    body:JSON.stringify({
-    content:"Auto Magic connected successfully.",
-    allowed_mentions:{parse:[]}
+    username:"Auto Magic",
+    allowed_mentions:{parse:[]},
+    embeds:[{
+     title:"New Report / بلاغ جديد",
+     color:0x9875ff,
+     fields:[
+      {name:"Category / نوع البلاغ",value:category},
+      {name:"Your Username / حسابك",value:your},
+      {name:"His Username / حساب اللاعب",value:his},
+      {name:"What is he using? / ماذا يستخدم؟",value:reason}
+     ],
+     timestamp:new Date().toISOString(),
+     footer:{text:"Auto Magic Report System"}
+    }]
    })
   });
 
-  if(!response.ok)throw new Error("Discord connection failed.");
+  if(!response.ok)throw new Error("Discord Error: "+response.status);
 
-  running=true;
-  localStorage.setItem("autoMagicWebhook",url);
-
-  setStatus("● SYSTEM ACTIVE","#4ade80");
-  message.textContent="Discord connected successfully.";
-
-  startButton.disabled=true;
-  stopButton.disabled=false;
+  el("result").textContent="Report sent / تم إرسال البلاغ بنجاح";
+  el("yourName").value="";
+  el("hisName").value="";
+  el("reason").value="";
 
  }catch(error){
-  setStatus("● CONNECTION FAILED","#f87171");
-  message.textContent=error.message;
-  startButton.disabled=false;
-  stopButton.disabled=true;
+  el("result").textContent="Failed / فشل الإرسال: "+error.message;
+ }finally{
+  button.disabled=false;
+  button.textContent="ACCEPT / إرسال البلاغ";
  }
 }
 
-function stopSystem(){
- running=false;
-
- setStatus("● SYSTEM STOPPED","#f87171");
- message.textContent="System stopped.";
-
- startButton.disabled=false;
- stopButton.disabled=true;
-}
-
+el("webhook").value=localStorage.getItem("autoMagicWebhook")||"";
 </script>
 </body>
 </html>
